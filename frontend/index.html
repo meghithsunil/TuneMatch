@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuneMatch | Discover Your Sound</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="index.html">
+            <span class="brand-icon">♫</span>
+            <span>Tune<span class="brand-accent">Match</span></span>
+        </a>
+
+        <div class="nav-group">
+            <p class="nav-heading">MENU</p>
+            <a href="#home" class="nav-link active">⌂ <span>Overview</span></a>
+            <a href="#discover" class="nav-link">⌕ <span>Discover Music</span></a>
+            <a href="#recommendations" class="nav-link">✧ <span>Made For You</span></a>
+            <a href="#popular" class="nav-link">↗ <span>Trending</span></a>
+        </div>
+
+        <div class="nav-group">
+            <p class="nav-heading">YOUR LIBRARY</p>
+            <a href="#myMusic" class="nav-link">♫ <span>My Collection</span></a>
+            <a href="#favourites" class="nav-link">♡ <span>Favourites</span></a>
+            <a href="#playlists" class="nav-link">▤ <span>Playlists</span></a>
+            <a href="#recentlyPlayed" class="nav-link">◷ <span>Recently Played</span></a>
+        </div>
+
+        <div class="nav-group">
+            <p class="nav-heading">PERSONAL</p>
+            <a href="#preferences" class="nav-link">⚙ <span>Preferences</span></a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>♫</span>
+                <p>Your sound.<br> Your world.</p>
+            </div>
+            <button id="logoutButton" class="logout-button">↪ &nbsp; Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main" id="home">
+
+        <header class="dashboard-header">
+            <div class="header-title">
+                <p class="header-label">YOUR PERSONAL MUSIC SPACE</p>
+                <h1>Discover your sound.</h1>
+                <p class="header-description">Find the music that feels like you.</p>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div>
+                    <span class="profile-caption">WELCOME BACK</span>
+                    <strong id="userName">Loading...</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div class="banner-content">
+                <span class="banner-tag">✦ MUSIC FOR EVERY MOOD</span>
+                <h2>Every mood has<br>a <span>soundtrack.</span></h2>
+                <p>Explore music, discover new favourites and let TuneMatch find your next obsession.</p>
+                <a href="#discover" class="banner-button">Explore Music <span>→</span></a>
+            </div>
+            <div class="banner-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="vinyl-disc">
+                    <div class="vinyl-center">♫</div>
+                </div>
+                <span class="floating-note note-one">♪</span>
+                <span class="floating-note note-two">♫</span>
+                <span class="floating-note note-three">✧</span>
+            </div>
+        </section>
+
+        <section class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="stat-top"><span>♫</span><small>COLLECTION</small></div>
+                <h2 id="totalSongs">--</h2>
+                <p>Total songs</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>♬</span><small>ARTISTS</small></div>
+                <h2 id="totalArtists">--</h2>
+                <p>Music creators</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>✧</span><small>GENRES</small></div>
+                <h2 id="totalGenres">--</h2>
+                <p>Music categories</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>◎</span><small>COMMUNITY</small></div>
+                <h2 id="totalUsers">--</h2>
+                <p>Music listeners</p>
+            </div>
+        </section>
+
+        <section class="music-section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">FIND YOUR NEXT FAVOURITE</p>
+                    <h2>Explore music <span class="heading-spark">✦</span></h2>
+                    <p class="section-description">Search songs and artists from the music library.</p>
+                </div>
+            </div>
+
+            <form id="musicSearchForm" class="music-search-form">
+                <span class="search-icon">⌕</span>
+                <input type="text" id="musicSearchInput"
+                    placeholder="What do you want to listen to?"
+                    minlength="2" required>
+                <button type="submit" id="musicSearchButton">Search <span>→</span></button>
+            </form>
+
+            <p id="musicSearchMessage" class="loading-text">Search for your favourite music.</p>
+            <div class="song-grid" id="musicSearchResults"></div>
+        </section>
+
+        <section class="music-section" id="recommendations">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">A LITTLE SOMETHING FOR YOU</p>
+                    <h2>Made for you <span class="heading-spark">✧</span></h2>
+                    <p class="section-description">Recommendations based on your music taste.</p>
+                </div>
+            </div>
+            <div class="song-grid" id="recommendationList">
+                <p class="loading-text">Loading recommendations...</p>
+            </div>
+        </section>
+
+        <section class="music-section" id="popular">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">WHAT'S GETTING ATTENTION</p>
+                    <h2>Trending now <span class="heading-spark">↗</span></h2>
+                    <p class="section-description">Popular tracks from the TuneMatch collection.</p>
+                </div>
+            </div>
+            <div class="song-grid" id="popularList">
+                <p class="loading-text">Loading trending music...</p>
+            </div>
+        </section>
+
+        <section class="music-section" id="myMusic">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">YOUR PERSONAL COLLECTION</p>
+                    <h2>My music</h2>
+                    <p class="section-description">All the songs you've saved.</p>
+                </div>
+            </div>
+            <p id="myMusicMessage" class="loading-text">Loading your collection...</p>
+            <div class="song-grid" id="myMusicList"></div>
+        </section>
+
+        <section class="music-section" id="favourites">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">THE SONGS YOU LOVE</p>
+                    <h2>Your favourites <span class="heading-spark">♡</span></h2>
+                </div>
+            </div>
+            <p id="favouritesMessage" class="loading-text">Loading favourites...</p>
+            <div class="song-grid" id="favouritesList"></div>
+        </section>
+
+        <section class="music-section" id="playlists">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">MAKE IT YOUR OWN</p>
+                    <h2>Your playlists</h2>
+                    <p class="section-description">Create collections for every moment.</p>
+                </div>
+            </div>
+
+            <form id="createPlaylistForm" class="music-search-form">
+                <input type="text" id="playlistName" placeholder="Playlist name" maxlength="150" required>
+                <input type="text" id="playlistDescription" placeholder="Add a description (optional)" maxlength="500">
+                <button type="submit" id="createPlaylistButton">+ Create Playlist</button>
+            </form>
+
+            <p id="playlistMessage" class="loading-text">Your playlists will appear here.</p>
+            <div class="song-grid" id="playlistList"></div>
+
+            <div id="playlistDetails" class="playlist-details" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR SELECTED MIX</p>
+                        <h2 id="selectedPlaylistName">Playlist</h2>
+                    </div>
+                </div>
+                <p id="playlistDetailsMessage" class="loading-text"></p>
+                <form id="addPlaylistSongForm" class="music-search-form">
+                    <select id="playlistSongSelect" required>
+                        <option value="">Select a database song</option>
+                    </select>
+                    <button type="submit" id="addPlaylistSongButton">Add Song</button>
+                </form>
+                <div class="song-grid" id="playlistSongsList"></div>
+            </div>
+        </section>
+
+        <section class="music-section" id="recentlyPlayed">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="section-label">YOUR LISTENING JOURNEY</p>
+                    <h2>Recently played</h2>
+                    <p class="section-description">Your recent listening history.</p>
+                </div>
+                <button type="button" id="clearHistoryButton" class="secondary-button">Clear History</button>
+            </div>
+            <p id="historyMessage" class="loading-text">Loading your listening history...</p>
+            <div class="song-grid" id="historyList"></div>
+        </section>
+
+        <section class="music-section" id="preferences">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">MAKE IT PERSONAL</p>
+                    <h2>Your music preferences</h2>
+                    <p class="section-description">Tell TuneMatch what you love listening to.</p>
+                </div>
+            </div>
+
+            <p id="preferencesMessage" class="loading-text">Loading your preferences...</p>
+
+            <form id="preferencesForm" class="preferences-form">
+                <div class="form-field">
+                    <label for="preferredLanguage">Preferred language</label>
+                    <select id="preferredLanguage" required>
+                        <option value="">Choose language</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="English">English</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Instrumental">Instrumental</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="preferredMood">Favourite mood</label>
+                    <select id="preferredMood" required>
+                        <option value="">Choose mood</option>
+                        <option value="Romantic">Romantic</option>
+                        <option value="Happy">Happy</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Relaxing">Relaxing</option>
+                        <option value="Energetic">Energetic</option>
+                        <option value="Melancholic">Melancholic</option>
+                        <option value="Motivational">Motivational</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="favoriteGenre">Favourite genre</label>
+                    <select id="favoriteGenre" required>
+                        <option value="">Loading genres...</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="savePreferencesButton" class="primary-button">Save Preferences →</button>
+            </form>
+        </section>
+
+        <footer class="dashboard-footer">
+            <div class="footer-brand">♫ TuneMatch</div>
+            <p>Your music. Your mood. Your match.</p>
+            <span>© 2026 TuneMatch. All rights reserved.</span>
+        </footer>
+    </main>
+
+    <div class="music-player" id="musicPlayer">
+        <div class="player-song-info">
+            <div class="player-art-wrap">
+                <img src="" alt="Album artwork" id="playerArtwork">
+            </div>
+            <div class="player-track-text">
+                <h4 id="playerSongTitle">No song selected</h4>
+                <p id="playerArtistName">Choose a song to start listening</p>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <div class="player-buttons">
+                <button id="previousButton" title="Previous" type="button">⏮</button>
+                <button id="playPauseButton" title="Play" type="button">▶</button>
+                <button id="nextButton" title="Next" type="button">⏭</button>
+            </div>
+            <div class="player-progress">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" min="0" max="100" value="0">
+                <span id="totalDuration">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-volume">
+            <span>🔊</span>
+            <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.7">
+        </div>
+        <audio id="audioElement"></audio>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

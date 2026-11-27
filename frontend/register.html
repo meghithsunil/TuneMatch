@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuneMatch | Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-decoration auth-decoration-one"></div>
+    <div class="auth-decoration auth-decoration-two"></div>
+
+    <main class="auth-layout">
+        <section class="auth-showcase">
+            <a href="login.html" class="auth-brand">
+                <span class="brand-icon">♫</span>
+                <span>Tune<span class="brand-accent">Match</span></span>
+            </a>
+
+            <div class="auth-showcase-content">
+                <span class="banner-tag">DISCOVER YOUR SOUND</span>
+                <h1>Every listener<br>has a <span>story.</span></h1>
+                <p>Join TuneMatch and make every listening moment personal.</p>
+                <div class="showcase-visual">
+                    <div class="showcase-disc">♫</div>
+                    <span class="showcase-note">♪</span>
+                    <span class="showcase-note second">♫</span>
+                </div>
+            </div>
+            <p class="auth-showcase-footer">Your music journey starts here.</p>
+        </section>
+
+        <section class="auth-form-side">
+            <div class="auth-card">
+                <div class="auth-mobile-brand">♫ TuneMatch</div>
+                <span class="auth-eyebrow">JOIN THE MUSIC COMMUNITY</span>
+                <h2>Create your account.</h2>
+                <p class="auth-subtitle">A world of music is just one step away.</p>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" placeholder="Your name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">Create Account <span>→</span></button>
+                    <p id="registerMessage" class="message"></p>
+                </form>
+
+                <div class="auth-divider"><span>ALREADY A MEMBER?</span></div>
+                <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+            <p class="auth-footer">© 2026 TuneMatch · Your music. Your mood. Your match.</p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
